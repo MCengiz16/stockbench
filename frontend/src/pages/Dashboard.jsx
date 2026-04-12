@@ -4,9 +4,9 @@ import { StockBar } from '../components/StockBadge';
 
 function StatCard({ label, value, sub }) {
   return (
-    <div className="bg-white rounded-lg border p-4">
-      <div className="text-sm text-gray-500">{label}</div>
-      <div className="text-2xl font-bold mt-1">{value}</div>
+    <div className="bg-white rounded-lg border p-3 md:p-4">
+      <div className="text-xs md:text-sm text-gray-500">{label}</div>
+      <div className="text-xl md:text-2xl font-bold mt-1 truncate">{value}</div>
       {sub && <div className="text-xs text-gray-400 mt-0.5">{sub}</div>}
     </div>
   );
@@ -39,11 +39,11 @@ export default function Dashboard() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Dashboard</h1>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard label="Sales Today" value={data.total_orders_today} sub="units sold" />
-        <StatCard label="Sales (30 days)" value={data.total_orders_30d} sub="units sold" />
-        <StatCard label="Parts Inventory Value" value={`$${data.inventory_value.toLocaleString('en-US', { minimumFractionDigits: 2 })}`} sub="cost basis" />
-        <StatCard label="Low Stock Alerts" value={lowAlerts} sub={lowAlerts > 0 ? 'action needed' : 'all good'} />
+        <StatCard label="Sales (30d)" value={data.total_orders_30d} sub="units sold" />
+        <StatCard label="Inventory Value" value={`$${data.inventory_value.toLocaleString('en-US', { minimumFractionDigits: 2 })}`} sub="cost basis" />
+        <StatCard label="Low Stock" value={lowAlerts} sub={lowAlerts > 0 ? 'action needed' : 'all good'} />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

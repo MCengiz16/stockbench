@@ -43,7 +43,7 @@ export default function Builds() {
     setLoading(true);
     try {
       const result = await api.createBuild({ product_id: selectedProduct, qty, notes });
-      setToast({ message: `Build complete: ${qty}× ${result.build.product_name}`, type: 'success' });
+      setToast({ message: `Build complete: ${qty}x ${result.build.product_name}`, type: 'success' });
       setSelectedProduct('');
       setQty(1);
       setNotes('');
@@ -56,12 +56,12 @@ export default function Builds() {
   }
 
   const buildCols = [
-    { key: 'id', label: 'Build ID', render: r => <span className="font-mono text-xs text-gray-400">{r.id}</span> },
+    { key: 'id', label: 'Build ID', className: 'hidden md:table-cell', render: r => <span className="font-mono text-xs text-gray-400">{r.id}</span> },
     { key: 'product_name', label: 'Product' },
-    { key: 'qty', label: 'Qty Built' },
+    { key: 'qty', label: 'Qty' },
     { key: 'built_at', label: 'Date', render: r => new Date(r.built_at.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
     { key: 'status', label: 'Status', render: r => <span className="px-2 py-0.5 rounded text-xs bg-green-100 text-green-700">{r.status}</span> },
-    { key: 'notes', label: 'Notes', render: r => r.notes || '—' },
+    { key: 'notes', label: 'Notes', className: 'hidden md:table-cell', render: r => r.notes || '—' },
   ];
 
   return (
@@ -69,13 +69,13 @@ export default function Builds() {
       <h1 className="text-2xl font-bold">Builds</h1>
 
       {/* New build form */}
-      <div className="bg-white rounded-lg border p-5">
+      <div className="bg-white rounded-lg border p-4 md:p-5">
         <h2 className="font-semibold mb-4">New Build</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <label>
             <span className="text-sm font-medium">Product</span>
             <select
-              className="mt-1 block w-full border rounded px-3 py-1.5 text-sm"
+              className="mt-1 block w-full border rounded px-3 py-2.5 text-sm"
               value={selectedProduct}
               onChange={e => { setSelectedProduct(e.target.value); setQty(1); }}
             >
@@ -89,7 +89,7 @@ export default function Builds() {
             <span className="text-sm font-medium">Quantity to Build</span>
             <NumberInput
               min={1}
-              className="mt-1 block w-full border rounded px-3 py-2 text-base"
+              className="mt-1 block w-full border rounded px-3 py-2.5 text-base"
               value={qty}
               onChange={setQty}
             />
@@ -97,7 +97,7 @@ export default function Builds() {
           <label>
             <span className="text-sm font-medium">Notes</span>
             <input
-              className="mt-1 block w-full border rounded px-3 py-1.5 text-sm"
+              className="mt-1 block w-full border rounded px-3 py-2.5 text-sm"
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="Optional"
@@ -106,15 +106,15 @@ export default function Builds() {
         </div>
 
         {selectedBom && (
-          <div className="mb-4 overflow-x-auto">
-            <div className="text-sm font-medium mb-2">Parts required for this build:</div>
+          <div className="mb-4 overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
+            <div className="text-sm font-medium mb-2">Parts required:</div>
             <table className="w-full text-sm border rounded overflow-hidden">
               <thead><tr className="bg-gray-50 border-b">
                 <th className="px-3 py-2 text-left text-gray-500">Part</th>
-                <th className="px-3 py-2 text-left text-gray-500">Per Unit</th>
-                <th className="px-3 py-2 text-left text-gray-500">Total Needed</th>
-                <th className="px-3 py-2 text-left text-gray-500">In Stock</th>
-                <th className="px-3 py-2 text-left text-gray-500">After Build</th>
+                <th className="px-3 py-2 text-left text-gray-500 hidden sm:table-cell">Per Unit</th>
+                <th className="px-3 py-2 text-left text-gray-500">Need</th>
+                <th className="px-3 py-2 text-left text-gray-500">Stock</th>
+                <th className="px-3 py-2 text-left text-gray-500">After</th>
                 <th className="px-3 py-2 text-left text-gray-500">Status</th>
               </tr></thead>
               <tbody>
@@ -125,7 +125,7 @@ export default function Builds() {
                   return (
                     <tr key={line.id} className="border-b last:border-0">
                       <td className="px-3 py-2">{line.part_name}</td>
-                      <td className="px-3 py-2">{line.required_qty}</td>
+                      <td className="px-3 py-2 hidden sm:table-cell">{line.required_qty}</td>
                       <td className="px-3 py-2">{needed}</td>
                       <td className="px-3 py-2">{line.stock}</td>
                       <td className={`px-3 py-2 font-medium ${ok ? 'text-green-700' : 'text-red-700'}`}>{after}</td>
@@ -151,7 +151,7 @@ export default function Builds() {
         <button
           onClick={executeBuild}
           disabled={!canBuild || loading}
-          className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Building...' : 'Execute Build'}
         </button>

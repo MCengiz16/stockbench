@@ -59,23 +59,26 @@ export default function Sidebar() {
         </nav>
       </aside>
 
-      {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 flex" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {/* Mobile bottom nav - larger touch targets */}
+      <nav
+        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-gray-900 border-t border-gray-700 flex"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
         {navItems.map(item => (
           <NavLink
             key={item.to}
             to={item.to}
             end={item.to === '/'}
             className={({ isActive }) =>
-              `flex-1 flex flex-col items-center justify-center py-3 text-xs relative ${
+              `flex-1 flex flex-col items-center justify-center py-2 relative min-h-[56px] ${
                 isActive ? 'text-blue-400' : 'text-gray-400'
               }`
             }
           >
-            <span className="text-lg leading-none mb-0.5">{item.icon}</span>
-            <span className="leading-none" style={{ fontSize: '10px' }}>{item.label}</span>
+            <span className="text-xl leading-none mb-1">{item.icon}</span>
+            <span className="leading-none text-[11px]">{item.label}</span>
             {item.badge === 'alerts' && alerts > 0 && (
-              <span className="absolute top-1 right-1/4 bg-red-500 text-white rounded-full text-xs w-4 h-4 flex items-center justify-center" style={{ fontSize: '9px' }}>{alerts}</span>
+              <span className="absolute top-1.5 left-1/2 ml-2 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center" style={{ fontSize: '9px' }}>{alerts}</span>
             )}
           </NavLink>
         ))}

@@ -15,32 +15,32 @@ function PartForm({ initial = {}, onSave, onClose }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className="sm:col-span-2">
           <span className="text-sm font-medium">Name *</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required />
         </label>
         <label>
           <span className="text-sm font-medium">Category <span className="text-gray-400 font-normal">(optional)</span></span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.category} onChange={e => set('category', e.target.value)} placeholder="e.g. Electronics" />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.category} onChange={e => set('category', e.target.value)} placeholder="e.g. Electronics" />
         </label>
         <label>
           <span className="text-sm font-medium">Unit</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.unit} onChange={e => set('unit', e.target.value)} />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.unit} onChange={e => set('unit', e.target.value)} />
         </label>
         <label>
           <span className="text-sm font-medium">Qty in Stock</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.qty} onChange={v => set('qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.qty} onChange={v => set('qty', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Min Qty (alert)</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Cost ($)</span>
-          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.cost} onChange={v => set('cost', v)} />
+          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.cost} onChange={v => set('cost', v)} />
         </label>
       </div>
       <div className="flex gap-2 justify-end pt-2">
-        <button type="button" onClick={onClose} className="px-4 py-2 text-sm border rounded hover:bg-gray-50">Cancel</button>
-        <button type="submit" className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">Save</button>
+        <button type="button" onClick={onClose} className="px-4 py-2.5 text-sm border rounded active:bg-gray-100">Cancel</button>
+        <button type="submit" className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800">Save</button>
       </div>
     </form>
   );
@@ -55,32 +55,32 @@ function ProductForm({ initial = {}, onSave, onClose }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className="sm:col-span-2">
           <span className="text-sm font-medium">Name *</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required />
         </label>
         <label>
           <span className="text-sm font-medium">Category *</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.category} onChange={e => set('category', e.target.value)} required />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.category} onChange={e => set('category', e.target.value)} required />
         </label>
         <label>
           <span className="text-sm font-medium">SKU</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.sku} onChange={e => set('sku', e.target.value)} />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.sku} onChange={e => set('sku', e.target.value)} />
         </label>
         <label>
           <span className="text-sm font-medium">Qty in Stock</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.qty} onChange={v => set('qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.qty} onChange={v => set('qty', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Min Qty (alert)</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Price ($)</span>
-          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.price} onChange={v => set('price', v)} />
+          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.price} onChange={v => set('price', v)} />
         </label>
       </div>
       <div className="flex gap-2 justify-end pt-2">
-        <button type="button" onClick={onClose} className="px-4 py-2 text-sm border rounded hover:bg-gray-50">Cancel</button>
-        <button type="submit" className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">Save</button>
+        <button type="button" onClick={onClose} className="px-4 py-2.5 text-sm border rounded active:bg-gray-100">Cancel</button>
+        <button type="submit" className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800">Save</button>
       </div>
     </form>
   );
@@ -95,32 +95,32 @@ function SupplyForm({ initial = {}, onSave, onClose }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className="sm:col-span-2">
           <span className="text-sm font-medium">Name *</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required placeholder="e.g. Bubble wrap, Tape" />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.name} onChange={e => set('name', e.target.value)} required placeholder="e.g. Bubble wrap, Tape" />
         </label>
         <label>
           <span className="text-sm font-medium">Unit</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.unit} onChange={e => set('unit', e.target.value)} />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.unit} onChange={e => set('unit', e.target.value)} />
         </label>
         <label>
           <span className="text-sm font-medium">Cost ($)</span>
-          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.cost} onChange={v => set('cost', v)} />
+          <NumberInput min={0} decimal className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.cost} onChange={v => set('cost', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Qty in Stock</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.qty} onChange={v => set('qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.qty} onChange={v => set('qty', v)} />
         </label>
         <label>
           <span className="text-sm font-medium">Min Qty (alert)</span>
-          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
+          <NumberInput min={0} className="mt-1 block w-full border rounded px-3 py-2.5 text-base" value={form.min_qty} onChange={v => set('min_qty', v)} />
         </label>
         <label className="sm:col-span-2">
           <span className="text-sm font-medium">Notes</span>
-          <input className="mt-1 block w-full border rounded px-3 py-2 text-sm" value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Optional notes" />
+          <input className="mt-1 block w-full border rounded px-3 py-2.5 text-sm" value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Optional notes" />
         </label>
       </div>
       <div className="flex gap-2 justify-end pt-2">
-        <button type="button" onClick={onClose} className="px-4 py-2 text-sm border rounded hover:bg-gray-50">Cancel</button>
-        <button type="submit" className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700">Save</button>
+        <button type="button" onClick={onClose} className="px-4 py-2.5 text-sm border rounded active:bg-gray-100">Cancel</button>
+        <button type="submit" className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800">Save</button>
       </div>
     </form>
   );
@@ -134,10 +134,10 @@ function AdjustQtyModal({ item, onSave, onClose }) {
     <div className="space-y-4">
       <div className="text-sm text-gray-600">Current stock: <strong>{item.qty}</strong></div>
       <label className="block">
-        <span className="text-sm font-medium">Adjustment (use negative to remove)</span>
+        <span className="text-sm font-medium">Adjustment (use +/- to remove)</span>
         <NumberInput
           allowNegative
-          className="mt-1 block w-full border rounded px-3 py-2 text-base"
+          className="mt-1 block w-full border rounded px-3 py-2.5 text-base flex-1"
           value={delta}
           onChange={setDelta}
           placeholder="e.g. 10 or -5"
@@ -145,8 +145,8 @@ function AdjustQtyModal({ item, onSave, onClose }) {
       </label>
       <div className="text-sm">New quantity: <strong className={newQty < item.min_qty ? 'text-red-600' : 'text-green-600'}>{newQty}</strong></div>
       <div className="flex gap-2 justify-end">
-        <button onClick={onClose} className="px-4 py-2 text-sm border rounded">Cancel</button>
-        <button onClick={() => onSave(newQty)} className="px-4 py-2 text-sm bg-blue-600 text-white rounded">Apply</button>
+        <button onClick={onClose} className="px-4 py-2.5 text-sm border rounded active:bg-gray-100">Cancel</button>
+        <button onClick={() => onSave(newQty)} className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded active:bg-blue-800">Apply</button>
       </div>
     </div>
   );
@@ -261,12 +261,12 @@ export default function Inventory() {
     { key: 'min_qty', label: 'Min', className: 'hidden md:table-cell' },
     { key: '_stock', label: 'Status', sortable: false, render: r => <StockBadge qty={r.qty} minQty={r.min_qty} /> },
     { key: 'cost', label: 'Cost', className: 'hidden md:table-cell', render: r => `$${r.cost.toFixed(2)}` },
-    { key: 'days_of_stock', label: 'Days', render: r => {
+    { key: 'days_of_stock', label: 'Days', className: 'hidden md:table-cell', render: r => {
       if (r.days_of_stock === null || r.days_of_stock === undefined) return <span className="text-xs text-gray-400">—</span>;
       const color = r.days_of_stock < 7 ? 'text-red-600 font-semibold' : r.days_of_stock < 14 ? 'text-orange-500 font-medium' : 'text-gray-700';
       return <span className={color}>{r.days_of_stock}d</span>;
     }},
-    { key: 'bom_usage', label: 'Used In', sortable: false, render: r => {
+    { key: 'bom_usage', label: 'Used In', sortable: false, className: 'hidden lg:table-cell', render: r => {
       if (!r.bom_usage || r.bom_usage.length === 0) return <span className="text-gray-400 text-xs">—</span>;
       return (
         <div className="flex flex-wrap gap-1 max-w-[160px]">
@@ -278,9 +278,9 @@ export default function Inventory() {
     }},
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'edit-part', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 text-red-500 border-red-200 min-w-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deletePart(r) })}>Del</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-part', data: r })}>Edit</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deletePart(r) })}>Del</button>
       </div>
     )},
   ];
@@ -293,12 +293,12 @@ export default function Inventory() {
     { key: 'min_qty', label: 'Min', className: 'hidden md:table-cell' },
     { key: '_stock', label: 'Status', sortable: false, render: r => <StockBadge qty={r.qty} minQty={r.min_qty} /> },
     { key: 'price', label: 'Price', className: 'hidden md:table-cell', render: r => `$${r.price.toFixed(2)}` },
-    { key: 'max_buildable', label: 'Max Build', render: r => r.max_buildable ?? '—' },
+    { key: 'max_buildable', label: 'Build', render: r => r.max_buildable ?? '—' },
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'edit-product', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 text-red-500 border-red-200 min-w-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteProduct(r) })}>Del</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-product', data: r })}>Edit</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteProduct(r) })}>Del</button>
       </div>
     )},
   ];
@@ -314,9 +314,9 @@ export default function Inventory() {
     { key: 'notes', label: 'Notes', className: 'hidden md:table-cell', render: r => r.notes || <span className="text-gray-400">—</span> },
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'edit-supply', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 min-w-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 text-red-500 border-red-200 min-w-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteSupply(r) })}>Del</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-supply', data: r })}>Edit</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteSupply(r) })}>Del</button>
       </div>
     )},
   ];
@@ -327,30 +327,33 @@ export default function Inventory() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Inventory</h1>
 
-      <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex border rounded overflow-hidden text-sm">
-          <button className={`px-3 py-2 ${tab === 'parts' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50'}`} onClick={() => setTab('parts')}>
+      {/* Tab bar - scrollable on mobile */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div className="flex border rounded overflow-x-auto text-sm flex-shrink-0">
+          <button className={`px-4 py-2.5 whitespace-nowrap ${tab === 'parts' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50 active:bg-gray-100'}`} onClick={() => setTab('parts')}>
             Components ({parts.length})
           </button>
-          <button className={`px-3 py-2 ${tab === 'supplies' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50'}`} onClick={() => setTab('supplies')}>
+          <button className={`px-4 py-2.5 whitespace-nowrap ${tab === 'supplies' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50 active:bg-gray-100'}`} onClick={() => setTab('supplies')}>
             Supplies ({supplies.length})
           </button>
-          <button className={`px-3 py-2 ${tab === 'products' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50'}`} onClick={() => setTab('products')}>
+          <button className={`px-4 py-2.5 whitespace-nowrap ${tab === 'products' ? 'bg-blue-600 text-white' : 'hover:bg-gray-50 active:bg-gray-100'}`} onClick={() => setTab('products')}>
             Finished ({products.length})
           </button>
         </div>
-        <input
-          placeholder="Search..."
-          className="border rounded px-3 py-2 text-sm flex-1 min-w-[120px]"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
-        <button
-          className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 whitespace-nowrap"
-          onClick={() => setModal({ type: `add-${tab === 'parts' ? 'part' : tab === 'products' ? 'product' : 'supply'}` })}
-        >
-          + Add {addLabel}
-        </button>
+        <div className="flex gap-2 flex-1">
+          <input
+            placeholder="Search..."
+            className="border rounded px-3 py-2.5 text-sm flex-1 min-w-0"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+          <button
+            className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800 whitespace-nowrap flex-shrink-0"
+            onClick={() => setModal({ type: `add-${tab === 'parts' ? 'part' : tab === 'products' ? 'product' : 'supply'}` })}
+          >
+            + {addLabel}
+          </button>
+        </div>
       </div>
 
       <div className="bg-white rounded-lg border">
@@ -395,9 +398,9 @@ export default function Inventory() {
         </Modal>
       )}
       {modal?.type === 'confirm-delete' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center">
           <div className="absolute inset-0 bg-black/40" onClick={() => setModal(null)} />
-          <div className="relative bg-white rounded-lg shadow-xl p-6 max-w-sm w-full mx-4">
+          <div className="relative bg-white md:rounded-lg rounded-t-2xl shadow-xl p-6 w-full md:max-w-sm md:mx-4" style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}>
             <h3 className="font-semibold mb-2">Delete {modal.item.name}?</h3>
             {tab === 'parts' && modal.item.bom_usage?.length > 0 && (
               <p className="text-sm text-orange-600 mb-2">
@@ -406,8 +409,8 @@ export default function Inventory() {
             )}
             <p className="text-sm text-gray-600 mb-4">This cannot be undone.</p>
             <div className="flex gap-2 justify-end">
-              <button className="px-4 py-2 text-sm border rounded" onClick={() => setModal(null)}>Cancel</button>
-              <button className="px-4 py-2 text-sm bg-red-600 text-white rounded" onClick={() => { modal.onConfirm(); setModal(null); }}>Delete</button>
+              <button className="px-4 py-2.5 text-sm border rounded active:bg-gray-100" onClick={() => setModal(null)}>Cancel</button>
+              <button className="px-4 py-2.5 text-sm bg-red-600 text-white rounded active:bg-red-800" onClick={() => { modal.onConfirm(); setModal(null); }}>Delete</button>
             </div>
           </div>
         </div>

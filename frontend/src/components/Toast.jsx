@@ -13,9 +13,12 @@ export default function Toast({ message, type = 'success', onClose }) {
   };
 
   return (
-    <div className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-lg text-white shadow-lg ${colors[type]}`}>
-      <span>{message}</span>
-      <button onClick={onClose} className="text-white/80 hover:text-white">&times;</button>
+    <div
+      className={`fixed left-4 right-4 md:left-auto md:right-6 md:w-auto z-[60] flex items-center gap-3 px-4 py-3 rounded-lg text-white shadow-lg ${colors[type]}`}
+      style={{ bottom: 'calc(5rem + env(safe-area-inset-bottom))' }}
+    >
+      <span className="flex-1">{message}</span>
+      <button onClick={onClose} className="text-white/80 hover:text-white text-xl leading-none flex-shrink-0 w-8 h-8 flex items-center justify-center">&times;</button>
     </div>
   );
 }

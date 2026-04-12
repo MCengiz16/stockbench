@@ -27,7 +27,7 @@ router.get('/', (req, res) => {
     params.push(s, s, s);
   }
   if (req.query.low_stock === 'true') {
-    conditions.push('qty <= min_qty');
+    conditions.push('qty < min_qty');
   }
   if (conditions.length) query += ' WHERE ' + conditions.join(' AND ');
   query += ' ORDER BY id';

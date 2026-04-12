@@ -10,8 +10,8 @@ router.get('/', (req, res) => {
   const total_orders_today = db.prepare("SELECT COALESCE(SUM(qty), 0) as c FROM orders WHERE DATE(order_date) = ?").get(today).c;
   const total_orders_30d = db.prepare("SELECT COALESCE(SUM(qty), 0) as c FROM orders WHERE order_date >= datetime('now', '-30 days')").get().c;
 
-  const low_stock_parts = db.prepare('SELECT * FROM parts WHERE qty <= min_qty ORDER BY (qty * 1.0 / NULLIF(min_qty, 0)) ASC').all();
-  const low_stock_products = db.prepare('SELECT * FROM products WHERE qty <= min_qty ORDER BY (qty * 1.0 / NULLIF(min_qty, 0)) ASC').all();
+  const low_stock_parts = db.prepare('SELECT * FROM parts WHERE qty < min_qty ORDER BY (qty * 1.0 / NULLIF(min_qty, 0)) ASC').all();
+  const low_stock_products = db.prepare('SELECT * FROM products WHERE qty < min_qty ORDER BY (qty * 1.0 / NULLIF(min_qty, 0)) ASC').all();
 
   const recent_orders = db.prepare('SELECT * FROM orders ORDER BY order_date DESC LIMIT 10').all();
   const recent_builds = db.prepare('SELECT * FROM builds ORDER BY built_at DESC LIMIT 5').all();

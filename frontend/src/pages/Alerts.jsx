@@ -32,14 +32,14 @@ export default function Alerts() {
 
     return (
       <div className="bg-white rounded-lg border p-4">
-        <div className="flex items-start justify-between mb-2">
-          <div>
-            <div className="font-medium">{item.name}</div>
-            <div className="text-xs text-gray-400">{item.id} · {item.category}</div>
+        <div className="flex items-start justify-between mb-2 gap-2">
+          <div className="min-w-0">
+            <div className="font-medium truncate">{item.name}</div>
+            <div className="text-xs text-gray-400 truncate">{item.id} · {item.category}</div>
           </div>
-          <div className="text-right">
+          <div className="text-right flex-shrink-0">
             <span className="text-red-600 font-bold text-lg">{item.qty}</span>
-            <span className="text-gray-400 text-sm"> / {item.min_qty} min</span>
+            <span className="text-gray-400 text-sm"> / {item.min_qty}</span>
           </div>
         </div>
         <StockBar qty={item.qty} minQty={item.min_qty} />

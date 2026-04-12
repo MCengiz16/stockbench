@@ -80,7 +80,7 @@ export default function Orders() {
     { key: 'order_date', label: 'Date', render: r => new Date(r.order_date.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
     { key: '_actions', label: '', sortable: false, render: r => (
       <button
-        className="px-3 py-2 text-xs border rounded hover:bg-red-50 text-red-500 border-red-200 min-w-[44px]"
+        className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]"
         onClick={() => setConfirmDelete(r)}
       >Delete</button>
     )},
@@ -88,22 +88,22 @@ export default function Orders() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Sales</h1>
         <button
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium"
+          className="px-4 py-2.5 bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800 text-sm font-medium whitespace-nowrap"
           onClick={() => { setForm(EMPTY_FORM); setShowAdd(true); }}
         >+ Record Sale</button>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <select className="border rounded px-3 py-1.5 text-sm" value={filters.source} onChange={e => setFilter('source', e.target.value)}>
+      <div className="flex flex-col sm:flex-row gap-2">
+        <select className="border rounded px-3 py-2.5 text-sm" value={filters.source} onChange={e => setFilter('source', e.target.value)}>
           <option value="">All Sources</option>
           {SOURCES.map(s => <option key={s}>{s}</option>)}
         </select>
         <input
           placeholder="Search product, customer, ID..."
-          className="border rounded px-3 py-1.5 text-sm flex-1 min-w-[120px]"
+          className="border rounded px-3 py-2.5 text-sm flex-1 min-w-0"
           value={filters.search}
           onChange={e => setFilter('search', e.target.value)}
         />
@@ -120,7 +120,7 @@ export default function Orders() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Source</label>
-                <select className="w-full border rounded px-3 py-2 text-sm" value={form.source} onChange={e => setField('source', e.target.value)}>
+                <select className="w-full border rounded px-3 py-2.5 text-sm" value={form.source} onChange={e => setField('source', e.target.value)}>
                   {SOURCES.map(s => <option key={s}>{s}</option>)}
                 </select>
               </div>
@@ -128,7 +128,7 @@ export default function Orders() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
                 <input
                   type="date"
-                  className="w-full border rounded px-3 py-2 text-sm"
+                  className="w-full border rounded px-3 py-2.5 text-sm"
                   value={form.order_date}
                   onChange={e => setField('order_date', e.target.value)}
                   required
@@ -139,12 +139,12 @@ export default function Orders() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Product</label>
               <select
-                className="w-full border rounded px-3 py-2 text-sm"
+                className="w-full border rounded px-3 py-2.5 text-sm"
                 value={form.product_id}
                 onChange={e => setField('product_id', e.target.value)}
                 required
               >
-                <option value="">Select product…</option>
+                <option value="">Select product...</option>
                 {products.map(p => (
                   <option key={p.id} value={p.id}>{p.name} (stock: {p.qty})</option>
                 ))}
@@ -156,7 +156,7 @@ export default function Orders() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Qty Sold</label>
                 <NumberInput
                   min={1}
-                  className="w-full border rounded px-3 py-2 text-base"
+                  className="w-full border rounded px-3 py-2.5 text-base"
                   value={form.qty}
                   onChange={v => setField('qty', v)}
                   required
@@ -165,7 +165,7 @@ export default function Orders() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Customer (optional)</label>
                 <input
-                  className="w-full border rounded px-3 py-2 text-sm"
+                  className="w-full border rounded px-3 py-2.5 text-sm"
                   placeholder="Name or order ref"
                   value={form.customer_name}
                   onChange={e => setField('customer_name', e.target.value)}
@@ -174,9 +174,9 @@ export default function Orders() {
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" className="px-4 py-2 text-sm border rounded" onClick={() => setShowAdd(false)}>Cancel</button>
-              <button type="submit" disabled={saving} className="px-4 py-2 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-60">
-                {saving ? 'Saving…' : 'Record Sale'}
+              <button type="button" className="px-4 py-2.5 text-sm border rounded active:bg-gray-100" onClick={() => setShowAdd(false)}>Cancel</button>
+              <button type="submit" disabled={saving} className="px-4 py-2.5 text-sm bg-blue-600 text-white rounded hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60">
+                {saving ? 'Saving...' : 'Record Sale'}
               </button>
             </div>
           </form>
@@ -185,16 +185,16 @@ export default function Orders() {
 
       {/* Delete confirmation */}
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center">
           <div className="absolute inset-0 bg-black/40" onClick={() => setConfirmDelete(null)} />
-          <div className="relative bg-white rounded-lg shadow-xl p-6 max-w-sm w-full mx-4">
+          <div className="relative bg-white md:rounded-lg rounded-t-2xl shadow-xl p-6 w-full md:max-w-sm md:mx-4" style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}>
             <h3 className="font-semibold mb-2">Delete Order {confirmDelete.id}?</h3>
             <p className="text-sm text-gray-600 mb-4">
-              This will restore <strong>{confirmDelete.qty}× {confirmDelete.product_name}</strong> back to stock.
+              This will restore <strong>{confirmDelete.qty}x {confirmDelete.product_name}</strong> back to stock.
             </p>
             <div className="flex gap-2 justify-end">
-              <button className="px-4 py-1.5 text-sm border rounded" onClick={() => setConfirmDelete(null)}>Cancel</button>
-              <button className="px-4 py-1.5 text-sm bg-red-600 text-white rounded" onClick={() => handleDelete(confirmDelete)}>Delete</button>
+              <button className="px-4 py-2.5 text-sm border rounded active:bg-gray-100" onClick={() => setConfirmDelete(null)}>Cancel</button>
+              <button className="px-4 py-2.5 text-sm bg-red-600 text-white rounded active:bg-red-800" onClick={() => handleDelete(confirmDelete)}>Delete</button>
             </div>
           </div>
         </div>
