@@ -63,4 +63,39 @@ router.post('/', (req, res) => {
   res.status(201).json({ build, updated_parts: updatedParts, updated_product: updatedProduct });
 });
 
+router.delete('/:id', (req, res) => {
+  const db = getDb();
+  const build = db.prepare('SELECT * FROM builds WHERE id = ?').get(req.params.id);
+  if (!build) return res.status(404).json({ error: 'Build not found' });
+
+  // Reverse the build: restore parts consumed, subtract product qty added
+  const bom = build.product_id
+    ? db.prepare('SELECT id FROM boms WHERE product_id = ?').get(build.product_id)
+    : null;
+
+  db.transaction(() => {
+    // Restore consumed parts if BOM still exists
+    if (bom) {
+      const lines = db.prepare(
+        'SELECT part_id, qty as required_per_unit FROM bom_lines WHERE bom_id = ?'
+      ).all(bom.id);
+      for (const line of lines) {
+        db.prepare('UPDATE parts SET qty = qty + ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
+          .run(line.required_per_unit * build.qty, line.part_id);
+      }
+    }
+    // Subtract product qty if product still exists
+    if (build.product_id) {
+      const product = db.prepare('SELECT id FROM products WHERE id = ?').get(build.product_id);
+      if (product) {
+        db.prepare('UPDATE products SET qty = MAX(0, qty - ?), updated_at = CURRENT_TIMESTAMP WHERE id = ?')
+          .run(build.qty, build.product_id);
+      }
+    }
+    db.prepare('DELETE FROM builds WHERE id = ?').run(req.params.id);
+  })();
+
+  res.json({ success: true });
+});
+
 module.exports = router;

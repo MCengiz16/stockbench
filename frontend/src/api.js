@@ -49,6 +49,7 @@ export const api = {
   // Builds
   getBuilds: () => api.get('/builds'),
   createBuild: (data) => api.post('/builds', data),
+  deleteBuild: (id) => api.delete(`/builds/${id}`),
 
   // Supplies
   getSupplies: (params = {}) => api.get('/supplies' + toQuery(params)),

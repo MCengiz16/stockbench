@@ -13,7 +13,7 @@ export default function App() {
     <BrowserRouter>
       <div className="flex">
         <Sidebar />
-        <main className="md:ml-56 flex-1 min-h-screen p-4 md:p-6" style={{ paddingTop: 'calc(0.75rem + env(safe-area-inset-top))', paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}>
+        <main className="md:ml-56 flex-1 min-h-screen p-4 md:p-6 overflow-x-hidden" style={{ paddingTop: 'calc(0.75rem + env(safe-area-inset-top))', paddingBottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}>
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/inventory" element={<Inventory />} />

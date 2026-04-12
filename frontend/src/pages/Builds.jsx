@@ -13,6 +13,7 @@ export default function Builds() {
   const [notes, setNotes] = useState('');
   const [toast, setToast] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(null);
 
   useEffect(() => { load(); }, []);
 
@@ -24,7 +25,6 @@ export default function Builds() {
   }
 
   const selectedBom = boms.find(b => b.product_id === selectedProduct);
-  const selectedProductData = products.find(p => p.id === selectedProduct);
 
   function checkShortages() {
     if (!selectedBom) return [];
@@ -55,13 +55,30 @@ export default function Builds() {
     }
   }
 
+  async function handleDelete(build) {
+    try {
+      await api.deleteBuild(build.id);
+      setToast({ message: `Build ${build.id} reversed — parts restored, product stock reduced`, type: 'info' });
+      setConfirmDelete(null);
+      load();
+    } catch (e) {
+      setToast({ message: e.message, type: 'error' });
+    }
+  }
+
   const buildCols = [
     { key: 'id', label: 'Build ID', className: 'hidden md:table-cell', render: r => <span className="font-mono text-xs text-gray-400">{r.id}</span> },
     { key: 'product_name', label: 'Product' },
     { key: 'qty', label: 'Qty' },
-    { key: 'built_at', label: 'Date', render: r => new Date(r.built_at.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
-    { key: 'status', label: 'Status', render: r => <span className="px-2 py-0.5 rounded text-xs bg-green-100 text-green-700">{r.status}</span> },
+    { key: 'built_at', label: 'Date', className: 'hidden sm:table-cell', render: r => new Date(r.built_at.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
+    { key: 'status', label: 'Status', className: 'hidden sm:table-cell', render: r => <span className="px-2 py-0.5 rounded text-xs bg-green-100 text-green-700">{r.status}</span> },
     { key: 'notes', label: 'Notes', className: 'hidden md:table-cell', render: r => r.notes || '—' },
+    { key: '_actions', label: '', sortable: false, render: r => (
+      <button
+        className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200"
+        onClick={() => setConfirmDelete(r)}
+      >Del</button>
+    )},
   ];
 
   return (
@@ -162,6 +179,23 @@ export default function Builds() {
         <div className="p-4 border-b font-medium">Build History</div>
         <Table columns={buildCols} data={builds} emptyMessage="No builds yet" />
       </div>
+
+      {/* Delete confirmation */}
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setConfirmDelete(null)} />
+          <div className="relative bg-white md:rounded-lg rounded-t-2xl shadow-xl p-6 w-full md:max-w-sm md:mx-4" style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}>
+            <h3 className="font-semibold mb-2">Reverse Build {confirmDelete.id}?</h3>
+            <p className="text-sm text-gray-600 mb-4">
+              This will restore consumed parts back to stock and remove <strong>{confirmDelete.qty}x {confirmDelete.product_name}</strong> from finished goods.
+            </p>
+            <div className="flex gap-2 justify-end">
+              <button className="px-4 py-2.5 text-sm border rounded active:bg-gray-100" onClick={() => setConfirmDelete(null)}>Cancel</button>
+              <button className="px-4 py-2.5 text-sm bg-red-600 text-white rounded active:bg-red-800" onClick={() => handleDelete(confirmDelete)}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {toast && <Toast {...toast} onClose={() => setToast(null)} />}
     </div>

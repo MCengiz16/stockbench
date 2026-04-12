@@ -77,12 +77,12 @@ export default function Orders() {
     { key: 'product_name', label: 'Product' },
     { key: 'qty', label: 'Qty' },
     { key: 'customer_name', label: 'Customer', className: 'hidden md:table-cell', render: r => r.customer_name || '—' },
-    { key: 'order_date', label: 'Date', render: r => new Date(r.order_date.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
+    { key: 'order_date', label: 'Date', className: 'hidden sm:table-cell', render: r => new Date(r.order_date.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) },
     { key: '_actions', label: '', sortable: false, render: r => (
       <button
-        className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]"
+        className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200"
         onClick={() => setConfirmDelete(r)}
-      >Delete</button>
+      >Del</button>
     )},
   ];
 
@@ -109,7 +109,7 @@ export default function Orders() {
         />
       </div>
 
-      <div className="bg-white rounded-lg border">
+      <div className="bg-white rounded-lg border overflow-hidden">
         <Table columns={columns} data={orders} emptyMessage="No sales recorded yet" />
       </div>
 

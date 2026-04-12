@@ -278,9 +278,9 @@ export default function Inventory() {
     }},
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-part', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deletePart(r) })}>Del</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'edit-part', data: r })}>Edit</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deletePart(r) })}>Del</button>
       </div>
     )},
   ];
@@ -293,12 +293,12 @@ export default function Inventory() {
     { key: 'min_qty', label: 'Min', className: 'hidden md:table-cell' },
     { key: '_stock', label: 'Status', sortable: false, render: r => <StockBadge qty={r.qty} minQty={r.min_qty} /> },
     { key: 'price', label: 'Price', className: 'hidden md:table-cell', render: r => `$${r.price.toFixed(2)}` },
-    { key: 'max_buildable', label: 'Build', render: r => r.max_buildable ?? '—' },
+    { key: 'max_buildable', label: 'Build', className: 'hidden sm:table-cell', render: r => r.max_buildable ?? '—' },
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-product', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteProduct(r) })}>Del</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'edit-product', data: r })}>Edit</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteProduct(r) })}>Del</button>
       </div>
     )},
   ];
@@ -314,9 +314,9 @@ export default function Inventory() {
     { key: 'notes', label: 'Notes', className: 'hidden md:table-cell', render: r => r.notes || <span className="text-gray-400">—</span> },
     { key: '_actions', label: '', sortable: false, render: r => (
       <div className="flex gap-1.5">
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'edit-supply', data: r })}>Edit</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
-        <button className="px-3 py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200 min-w-[44px] min-h-[44px]" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteSupply(r) })}>Del</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'edit-supply', data: r })}>Edit</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-gray-50 active:bg-gray-100" onClick={() => setModal({ type: 'adjust', data: r })}>Adj</button>
+        <button className="px-2 py-1.5 md:px-3 md:py-2 text-xs border rounded hover:bg-red-50 active:bg-red-100 text-red-500 border-red-200" onClick={() => setModal({ type: 'confirm-delete', item: r, onConfirm: () => deleteSupply(r) })}>Del</button>
       </div>
     )},
   ];
@@ -356,7 +356,7 @@ export default function Inventory() {
         </div>
       </div>
 
-      <div className="bg-white rounded-lg border">
+      <div className="bg-white rounded-lg border overflow-hidden">
         {tab === 'parts' && <Table columns={partCols} data={parts} emptyMessage="No parts found" />}
         {tab === 'products' && <Table columns={productCols} data={products} emptyMessage="No products found" />}
         {tab === 'supplies' && <Table columns={supplyCols} data={supplies} emptyMessage="No supplies yet — add tape, bubble wrap, glue, etc." />}

@@ -19,14 +19,14 @@ export default function Table({ columns, data, emptyMessage = 'No data' }) {
     : data;
 
   return (
-    <div className="overflow-x-auto -webkit-overflow-scrolling-touch">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm table-fixed md:table-auto">
         <thead>
           <tr className="border-b bg-gray-50">
             {columns.map(col => (
               <th
                 key={col.key}
-                className={`px-3 py-2.5 text-left font-medium text-gray-600 whitespace-nowrap cursor-pointer select-none hover:text-gray-900 ${col.className || ''}`}
+                className={`px-2 md:px-3 py-2.5 text-left font-medium text-gray-600 whitespace-nowrap cursor-pointer select-none hover:text-gray-900 ${col.className || ''}`}
                 onClick={() => col.sortable !== false && handleSort(col.key)}
               >
                 {col.label}
@@ -42,7 +42,7 @@ export default function Table({ columns, data, emptyMessage = 'No data' }) {
             sorted.map((row, i) => (
               <tr key={row.id ?? i} className="border-b hover:bg-gray-50 active:bg-gray-100">
                 {columns.map(col => (
-                  <td key={col.key} className={`px-3 py-2.5 whitespace-nowrap ${col.className || ''}`}>
+                  <td key={col.key} className={`px-2 md:px-3 py-2.5 ${col.className || ''}`}>
                     {col.render ? col.render(row) : row[col.key]}
                   </td>
                 ))}
